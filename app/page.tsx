@@ -6,6 +6,7 @@ import Link from "next/link";
 import CarCard from "@/components/CarCard";
 import { FeaturesCards } from "@/components/FeaturesCards";
 import TireTrackPattern from "@/components/TireTrackPattern";
+import HomeFaqTestimonials from "@/components/HomeFaqTestimonials";
 import { AvailabilityIcon, ComfortIcon, SavingsIcon } from "@/components/ValuePillarIcons";
 import { cars } from "@/constants";
 import { CarProps } from "@/types";
@@ -501,77 +502,9 @@ export default function Home() {
       </section>
 
       {/* =========================================================================
-          6. "Download mobile app" SECTION (Dual iPhone Wireframe Mockups)
+          6. FAQ & CUSTOMER TESTIMONIALS SECTION
          ========================================================================= */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-[72px] lg:pl-[120px] lg:pr-[72px] py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Text & Badges (1:1 Figma Design) */}
-          <div className="lg:col-span-6 flex flex-col items-start">
-            <Reveal delay={0}>
-              <h2 className="font-['Work_Sans',sans-serif] font-bold text-4xl sm:text-5xl lg:text-[50px] leading-[1.1] tracking-tight text-black max-w-[320px] mb-8 sm:mb-10">
-                Download <br />
-                mobile app
-              </h2>
-            </Reveal>
-
-            <Reveal delay={90}>
-              <p className="font-['Work_Sans',sans-serif] font-normal text-[16px] leading-[24px] text-black/60 max-w-[536px] mb-10 sm:mb-12">
-                Unlock cars directly from your phone, manage reservations on the fly, and access 24/7 roadside support with just a tap. Experience the future of modern car rental at your fingertips with the RideList mobile app.
-              </p>
-            </Reveal>
-
-            <Reveal delay={180}>
-              <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-                <a
-                  href="#"
-                  className="hover:opacity-90 hover:-translate-y-0.5 transition-all duration-200 active:scale-95 shrink-0"
-                >
-                  <Image
-                    src="/app-store.svg"
-                    alt="Download on the App Store"
-                    width={173}
-                    height={50}
-                    unoptimized
-                    className="h-[50px] w-auto object-contain"
-                  />
-                </a>
-
-                <a
-                  href="#"
-                  className="hover:opacity-90 hover:-translate-y-0.5 transition-all duration-200 active:scale-95 shrink-0"
-                >
-                  <Image
-                    src="/google-play-store.svg"
-                    alt="Get it on Google Play"
-                    width={173}
-                    height={50}
-                    unoptimized
-                    className="h-[50px] w-auto object-contain"
-                  />
-                </a>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Right: Dual iPhone App Mockup Image */}
-          <Reveal
-            variant="fade-scale"
-            delay={120}
-            className="lg:col-span-6 flex items-center justify-center relative w-full"
-          >
-            <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[500px] aspect-[763/1024]">
-              <Image
-                src="/ridelist-app-mockup.webp"
-                alt="RideList Mobile App Mockup"
-                fill
-                priority
-                unoptimized
-                className="object-contain drop-shadow-2xl"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <HomeFaqTestimonials />
 
       {/* =========================================================================
           7. "Enjoy every mile with complete peace of mind." BANNER

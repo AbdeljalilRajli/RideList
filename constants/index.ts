@@ -641,3 +641,6 @@ export const manufacturers = [
       ],
     },
   ];
+
+export * from "./faq";
+export * from "./testimonials";
