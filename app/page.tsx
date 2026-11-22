@@ -107,15 +107,17 @@ export default function Home() {
          ========================================================================= */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-12">
         <div className="relative w-full rounded-[32px] lg:rounded-[40px] bg-[#5937E0] overflow-hidden p-8 sm:p-12 lg:p-16 text-white shadow-xl min-h-[580px] lg:min-h-[620px] flex items-center">
-          {/* Layer 1: Hero Background Image (Covering hero section) */}
-          <Image
-            src="/hero-bg-clean.webp"
-            alt="Hero Background"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-center pointer-events-none"
-          />
+          {/* Layer 1: Hero Background Video */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/hero-bg-clean.webp"
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          >
+            <source src="/hero-section-video.mp4" type="video/mp4" />
+          </video>
 
           {/* Layer 2: Light Noise Texture Overlay on Background Alone */}
           <div
