@@ -7,6 +7,7 @@ export type RevealState = "hidden" | "visible" | "instant";
 export interface UseScrollRevealOptions {
   threshold?: number;
   rootMargin?: string;
+  triggerOnLoad?: boolean;
 }
 
 /**
@@ -56,15 +57,15 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
     const vh = window.innerHeight || document.documentElement.clientHeight;
     const rect = element.getBoundingClientRect();
 
-    // 2. Check if element is already in or above the viewport at load / mount / scroll restoration
-    // The active trigger line is at 85% of viewport height (-15% bottom margin).
-    // If element is already above that line, it is already visible or past -> render INSTANT (no animation).
-    if (rect.top < vh * 0.85) {
+    // 2. Check if element is already in or above the viewport at load / mount / scroll restoration, or explicitly triggers on load
+    // If element is already within the viewport (rect.top < vh) or triggerOnLoad is true,
+    // render INSTANT without waiting for scroll.
+    if (options.triggerOnLoad || rect.top < vh) {
       setState("instant");
       const visibleHeight = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
       const ratio = rect.height > 0 ? visibleHeight / rect.height : 1;
       element.setAttribute("data-reveal-state", "instant");
-      element.setAttribute("data-reveal-trigger", "load-instant");
+      element.setAttribute("data-reveal-trigger", options.triggerOnLoad ? "trigger-on-load" : "load-instant");
       element.setAttribute("data-reveal-ratio", Math.min(1, Math.max(0, ratio)).toFixed(2));
       return;
     }

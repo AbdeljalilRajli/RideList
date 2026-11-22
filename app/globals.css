@@ -330,6 +330,45 @@ nav {
 }
 
 /* =========================================================================
+   HERO ENTRANCE ANIMATION (Immediate, CSS-Driven, No Hydration Delay)
+   - Executes immediately on initial page load / refresh
+   - Subtle fade-in combined with small upward translation (16px to 0)
+   - Elegantly coordinated across headline, subtext, CTA, and booking card
+   ========================================================================= */
+@keyframes heroEntranceFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-entrance-item {
+  opacity: 0;
+  animation: heroEntranceFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.hero-delay-headline {
+  animation-delay: 0ms;
+}
+
+.hero-delay-subtext {
+  animation-delay: 70ms;
+}
+
+.hero-delay-cta {
+  animation-delay: 140ms;
+}
+
+.hero-delay-card {
+  animation-delay: 100ms;
+}
+
+/* =========================================================================
    BUTTONS AND CARDS HOVER MICRO-INTERACTIONS (Slight lift + soft shadow, 200ms)
    ========================================================================= */
 .card-hover,
@@ -376,10 +415,12 @@ article.group:hover {
   .reveal-base,
   .reveal-fade-up,
   .reveal-fade-scale,
-  .reveal-fade {
+  .reveal-fade,
+  .hero-entrance-item {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
 
   .card-hover:hover,

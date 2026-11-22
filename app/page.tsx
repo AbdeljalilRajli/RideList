@@ -113,6 +113,7 @@ export default function Home() {
             loop
             muted
             playsInline
+            preload="auto"
             poster="/hero-bg-clean.webp"
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
           >
@@ -132,32 +133,32 @@ export default function Home() {
           <div className="relative z-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Hero Left: Headline, Subtext, Orange "View all cars" Button */}
             <div className="lg:col-span-7 flex flex-col items-start z-20 w-full min-w-0">
-              <Reveal triggerOnLoad delay={0} className="w-full">
+              <div className="w-full hero-entrance-item hero-delay-headline">
                 <h1 className="text-[clamp(2.1rem,6.5vw,3.375rem)] font-extrabold tracking-tight leading-[1.2] sm:leading-[1.26] lg:leading-[1.3] mb-6 sm:mb-8 lg:mb-10 [text-wrap:balance]">
                   Experience the road <br className="hidden sm:inline" />
                   like never before
                 </h1>
-              </Reveal>
+              </div>
 
-              <Reveal triggerOnLoad delay={120} className="w-full">
+              <div className="w-full hero-entrance-item hero-delay-subtext">
                 <p className="text-white/85 text-base sm:text-lg max-w-[480px] leading-relaxed mb-6 sm:mb-8 lg:mb-10 font-normal">
                   Discover flexible, quality vehicle rentals at transparent daily rates in MAD. Submit your booking request online, enjoy verified cars, and receive direct confirmation on WhatsApp.
                 </p>
-              </Reveal>
+              </div>
 
-              <Reveal triggerOnLoad delay={240}>
+              <div className="hero-entrance-item hero-delay-cta">
                 <Link
                   href="/fleet"
                   className="h-12 px-8 rounded-full bg-[#FFA000] hover:bg-[#FF8F00] hover:-translate-y-0.5 hover:shadow-lg text-white font-bold text-sm flex items-center justify-center transition-all duration-200 shadow-md active:scale-95"
                 >
                   View all cars
                 </Link>
-              </Reveal>
+              </div>
             </div>
 
             {/* Hero Right: Floating "Book your car" White Card */}
             <div className="lg:col-span-5 w-full flex justify-end z-20">
-              <Reveal triggerOnLoad delay={300} className="w-full max-w-[400px]">
+              <div className="w-full max-w-[400px] hero-entrance-item hero-delay-card">
                 <div className="bg-white rounded-[24px] p-6 sm:p-8 shadow-2xl text-black w-full">
                   <h2 className="text-2xl font-bold text-black text-center mb-6">
                     Book your car
@@ -248,7 +249,7 @@ export default function Home() {
                     </button>
                   </form>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
         </div>

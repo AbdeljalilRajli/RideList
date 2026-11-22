@@ -36,21 +36,25 @@ export default function Reveal({
   duration,
   threshold,
   rootMargin,
+  triggerOnLoad,
   as: Component = "div",
   style = {},
 }: RevealProps) {
-  const { ref, state } = useScrollReveal({ threshold, rootMargin });
+  const { ref, state } = useScrollReveal({ threshold, rootMargin, triggerOnLoad });
 
   // Stagger children by 80-100ms (we use 90ms), groups of 4 at most (0, 1, 2, 3)
   const staggerIndex = delay > 0 ? Math.min(Math.round(delay / 90) % 4, 3) : 0;
   const effectiveDelay = state === "visible" ? staggerIndex * 90 : 0;
 
-  const stateClass =
-    state === "instant"
-      ? "reveal-instant"
-      : state === "visible"
-      ? "reveal-visible"
-      : "";
+  // If triggerOnLoad is true, ensure it renders in final visible state even during SSR
+  const isInstant = state === "instant" || (triggerOnLoad && state === "hidden");
+  const isVisible = state === "visible";
+
+  const stateClass = isInstant
+    ? "reveal-instant"
+    : isVisible
+    ? "reveal-visible"
+    : "";
 
   const transitionStyle: React.CSSProperties = {
     ...style,
