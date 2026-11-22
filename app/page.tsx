@@ -128,24 +128,6 @@ export default function Home() {
             }}
           />
 
-          {/* Layer 3: 2 Cars Cutout (No noise, front half appearing, back under booking form) */}
-          <Reveal
-            triggerOnLoad
-            delay={400}
-            variant="fade-scale"
-            className="hidden sm:block absolute bottom-0 right-0 sm:right-[1%] md:right-[2%] lg:right-[3%] xl:right-[5%] w-[540px] md:w-[640px] lg:w-[740px] xl:w-[820px] aspect-[962/409] pointer-events-none z-10"
-          >
-            <div className="relative w-full h-full">
-              <Image
-                src="/hero-cars-cutout.webp"
-                alt="RideList Cars"
-                fill
-                priority
-                unoptimized
-                className="object-contain object-bottom drop-shadow-[0_20px_35px_rgba(0,0,0,0.35)]"
-              />
-            </div>
-          </Reveal>
 
           <div className="relative z-20 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Hero Left: Headline, Subtext, Orange "View all cars" Button */}
