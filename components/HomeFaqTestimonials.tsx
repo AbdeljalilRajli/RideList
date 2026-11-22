@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "@/components/Reveal";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { HOMEPAGE_FAQS } from "@/constants/faq";
 import { TESTIMONIALS } from "@/constants/testimonials";
 
@@ -56,6 +57,7 @@ export default function HomeFaqTestimonials() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isMobile, setIsMobile] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const { ref: stackRef, state: stackState } = useScrollReveal();
 
   useEffect(() => {
     const handleResize = () => {
@@ -71,6 +73,8 @@ export default function HomeFaqTestimonials() {
   };
 
   const currentTilt = isMobile ? MOBILE_TILT : TILT;
+  const isInstant = stackState === "instant" || shouldReduceMotion;
+  const shouldAnimate = stackState === "visible" && !shouldReduceMotion;
 
   return (
     <section
@@ -172,7 +176,7 @@ export default function HomeFaqTestimonials() {
 
           {/* Centered pile stack container (stays vertically centered as FAQ toggles) */}
           <div className="flex-1 flex flex-col justify-center my-auto w-full max-w-[540px] mx-auto lg:mx-0">
-            <div className="relative py-2 sm:py-4">
+            <div ref={stackRef} className="relative py-2 sm:py-4">
               {TESTIMONIALS.map((item, idx) => {
                 const style = CARD_STYLES[idx] || CARD_STYLES[0];
                 const targetTilt = style.tiltDirection * currentTilt;
@@ -185,8 +189,8 @@ export default function HomeFaqTestimonials() {
                     role="article"
                     aria-label={`Testimonial from ${item.name}`}
                     initial={
-                      shouldReduceMotion
-                        ? false
+                      isInstant
+                        ? { opacity: 1, y: 0, rotate: targetTilt, x: targetX }
                         : {
                             opacity: 0,
                             y: -50,
@@ -194,23 +198,26 @@ export default function HomeFaqTestimonials() {
                             x: targetX,
                           }
                     }
-                    whileInView={
-                      shouldReduceMotion
-                        ? {}
+                    animate={
+                      isInstant || shouldAnimate
+                        ? { opacity: 1, y: 0, rotate: targetTilt, x: targetX }
                         : {
-                            opacity: 1,
-                            y: 0,
-                            rotate: targetTilt,
+                            opacity: 0,
+                            y: -50,
+                            rotate: targetTilt * 1.5,
                             x: targetX,
                           }
                     }
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 220,
-                      damping: 18,
-                      delay: shouldReduceMotion ? 0 : idx * 0.15,
-                    }}
+                    transition={
+                      isInstant
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 220,
+                            damping: 18,
+                            delay: idx * 0.15,
+                          }
+                    }
                     whileHover={
                       shouldReduceMotion
                         ? {}

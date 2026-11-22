@@ -21,10 +21,9 @@
   --hairline: #E5E7EB;
 
   /* Centralized scroll animation parameters */
-  --reveal-duration: 650ms;
+  --reveal-duration: 0.6s;
   --reveal-distance: 24px;
   --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --reveal-scale-from: 0.96;
 }
 
 *, html, body {
@@ -297,43 +296,37 @@ nav {
 
 /* =========================================================================
    SCROLL ENTRANCE REVEAL CLASSES (Hardware Accelerated: transform + opacity)
+   One shared motion: translateY 24px to 0, opacity 0 to 1, duration 0.6s,
+   easing cubic-bezier(0.22, 1, 0.36, 1)
    ========================================================================= */
-.reveal-base {
+.reveal-base,
+.reveal-fade-up,
+.reveal-fade-scale,
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
   will-change: opacity, transform;
   transition-property: opacity, transform;
   transition-duration: var(--reveal-duration);
   transition-timing-function: var(--reveal-ease);
 }
 
-/* Default: Fade in + slide up by 24px */
-.reveal-fade-up {
-  opacity: 0;
-  transform: translateY(var(--reveal-distance));
-}
-
-.reveal-fade-up.reveal-visible {
+.reveal-base.reveal-visible,
+.reveal-fade-up.reveal-visible,
+.reveal-fade-scale.reveal-visible,
+.reveal-fade.reveal-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Images: Gentle fade + slight scale from 0.96 to 1 */
-.reveal-fade-scale {
-  opacity: 0;
-  transform: scale(var(--reveal-scale-from));
-}
-
-.reveal-fade-scale.reveal-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Pure Fade */
-.reveal-fade {
-  opacity: 0;
-}
-
-.reveal-fade.reveal-visible {
-  opacity: 1;
+/* Instant final state (no animation) for items visible at load/mount, restored scroll, or skipped past */
+.reveal-base.reveal-instant,
+.reveal-fade-up.reveal-instant,
+.reveal-fade-scale.reveal-instant,
+.reveal-fade.reveal-instant {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* =========================================================================

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export interface RevealProps {
   children: React.ReactNode;
@@ -10,15 +11,22 @@ export interface RevealProps {
   duration?: number; // Optional custom duration in milliseconds
   threshold?: number; // IntersectionObserver threshold (0 to 1)
   rootMargin?: string; // IntersectionObserver rootMargin
-  triggerOnLoad?: boolean; // If true, triggers on page load (Hero elements)
+  triggerOnLoad?: boolean; // Maintained for backward compatibility (items visible at load render instant)
   as?: React.ElementType; // HTML tag to render (div, article, h2, etc.)
   style?: React.CSSProperties;
 }
 
 /**
- * Modern, lightweight scroll-triggered entrance animation component.
- * Uses native IntersectionObserver and GPU-composited CSS transitions (opacity + transform).
- * Animates each element only once. Respects prefers-reduced-motion and no-JS environments.
+ * Shared scroll entrance reveal component.
+ *
+ * Requirements:
+ * - One shared motion: translateY 24px to 0, opacity 0 to 1, duration 0.6s,
+ *   easing cubic-bezier(0.22, 1, 0.36, 1).
+ * - Triggers only when entering viewport (about 20-25% visible / bottom margin of -15%), once.
+ * - Renders instantly with no animation for anything already visible on page load or restored scroll.
+ * - Handles fast jumps (anchor links, fast scrolling) instantly without playing late.
+ * - Staggers children by 90ms (within 80-100ms), groups of 4 at most.
+ * - Hides content with CSS only until revealed, with space reserved.
  */
 export default function Reveal({
   children,
@@ -26,92 +34,34 @@ export default function Reveal({
   variant = "fade-up",
   delay = 0,
   duration,
-  threshold = 0.12,
-  rootMargin = "0px 0px -40px 0px",
-  triggerOnLoad = false,
+  threshold,
+  rootMargin,
   as: Component = "div",
   style = {},
 }: RevealProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const elementRef = useRef<HTMLElement>(null);
+  const { ref, state } = useScrollReveal({ threshold, rootMargin });
 
-  useEffect(() => {
-    // Respect user's reduced-motion preference immediately
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setIsVisible(true);
-      return;
-    }
+  // Stagger children by 80-100ms (we use 90ms), groups of 4 at most (0, 1, 2, 3)
+  const staggerIndex = delay > 0 ? Math.min(Math.round(delay / 90) % 4, 3) : 0;
+  const effectiveDelay = state === "visible" ? staggerIndex * 90 : 0;
 
-    // Hero section: trigger immediately on mount/load
-    if (triggerOnLoad) {
-      const raf = requestAnimationFrame(() => {
-        setIsVisible(true);
-      });
-      return () => cancelAnimationFrame(raf);
-    }
+  const stateClass =
+    state === "instant"
+      ? "reveal-instant"
+      : state === "visible"
+      ? "reveal-visible"
+      : "";
 
-    const element = elementRef.current;
-    if (!element) return;
-
-    // Fallback if IntersectionObserver isn't supported
-    if (typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true);
-            // Animate each element only once
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold,
-        rootMargin,
-      }
-    );
-
-    observer.observe(element);
-
-    // Safety fallback: ensure content is revealed even if observer is blocked
-    const fallbackTimer = setTimeout(() => {
-      setIsVisible(true);
-    }, 3500);
-
-    return () => {
-      observer.disconnect();
-      clearTimeout(fallbackTimer);
-    };
-  }, [threshold, rootMargin, triggerOnLoad]);
-
-  // Variant class selection
-  const variantClass =
-    variant === "fade-scale"
-      ? "reveal-fade-scale"
-      : variant === "fade"
-      ? "reveal-fade"
-      : "reveal-fade-up";
-
-  const visibleClass = isVisible ? "reveal-visible" : "";
-
-  // Transition inline styles for custom delays/durations
   const transitionStyle: React.CSSProperties = {
     ...style,
-    ...(delay > 0 ? { transitionDelay: `${delay}ms` } : {}),
+    ...(effectiveDelay > 0 ? { transitionDelay: `${effectiveDelay}ms` } : {}),
     ...(duration ? { transitionDuration: `${duration}ms` } : {}),
   };
 
   return (
     <Component
-      ref={elementRef}
-      className={`reveal-base ${variantClass} ${visibleClass} max-w-full ${className}`.trim()}
+      ref={ref}
+      className={`reveal-base ${stateClass} max-w-full ${className}`.trim()}
       style={transitionStyle}
     >
       {children}
