@@ -311,7 +311,7 @@ export default async function Image({
               fontSize: "16px",
             }}
           >
-            ridelist.vercel.app
+            ridelist.online
           </div>
         </div>
       </div>

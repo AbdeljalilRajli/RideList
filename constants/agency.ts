@@ -47,7 +47,7 @@ export function getRobotsMetadata(isAlwaysNoIndex = false): Metadata["robots"] {
 
 export const AGENCY_CONFIG = {
   // Production site URL used for metadataBase and absolute canonical/social sharing URLs
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://ridelist.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.ridelist.online",
 
   // Physical Address
   address: process.env.NEXT_PUBLIC_AGENCY_ADDRESS || "Marrakech, Morocco",

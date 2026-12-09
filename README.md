@@ -8,7 +8,7 @@ A modern car rental platform tailored for Morocco.
 
 ## About
 
-RideList is a car rental website built for Morocco. Customers can explore the fleet with real-time availability and dynamic filters, submit booking requests, and pay at vehicle pickup. Every reservation connects directly to agency staff for confirmation via WhatsApp. Visit the live platform at [https://ridelist.vercel.app](https://ridelist.vercel.app).
+RideList is a car rental website built for Morocco. Customers can explore the fleet with real-time availability and dynamic filters, submit booking requests, and pay at vehicle pickup. Every reservation connects directly to agency staff for confirmation via WhatsApp. Visit the live platform at [ridelist.online](https://www.ridelist.online).
 
 ## Features
 
