@@ -58,7 +58,7 @@ export const AGENCY_CONFIG = {
   },
 
   // Contact Email
-  email: process.env.NEXT_PUBLIC_AGENCY_EMAIL || "contact@ridelist.ma",
+  email: process.env.NEXT_PUBLIC_AGENCY_EMAIL || "contact@ridelist.online",
   
   // mailto: URI
   get emailMailto(): string {
