@@ -32,14 +32,16 @@ export default function FleetPage() {
   );
 }
 
-const brandLogos = [
-  { name: "BMW", src: "/Brands Logos/BMW.png", alt: "BMW logo", width: 110, height: 108, query: "BMW" },
-  { name: "Mercedes-Benz", src: "/Brands Logos/Mercides.png", alt: "Mercedes-Benz logo", width: 110, height: 108, query: "Mercedes" },
-  { name: "Audi", src: "/Brands Logos/Audi.png", alt: "Audi logo", width: 248, height: 84, query: "Audi" },
-  { name: "Toyota", src: "/Brands Logos/Toyota.png", alt: "Toyota logo", width: 164, height: 108, query: "Toyota" },
-  { name: "Ford", src: "/Brands Logos/Ford.png", alt: "Ford logo", width: 230, height: 88, query: "Ford" },
-  { name: "Jeep", src: "/Brands Logos/Jeep.png", alt: "Jeep logo", width: 218, height: 88, query: "Jeep" },
-];
+// Logos we have artwork for; other makes in the fleet are shown by name
+const MAKE_LOGOS: Record<string, { src: string; width: number; height: number }> = {
+  toyota: { src: "/Brands Logos/Toyota.png", width: 164, height: 108 },
+  ford: { src: "/Brands Logos/Ford.png", width: 230, height: 88 },
+  bmw: { src: "/Brands Logos/BMW.png", width: 110, height: 108 },
+  audi: { src: "/Brands Logos/Audi.png", width: 248, height: 84 },
+  jeep: { src: "/Brands Logos/Jeep.png", width: 218, height: 88 },
+  "mercedes-benz": { src: "/Brands Logos/Mercides.png", width: 110, height: 108 },
+  mercedes: { src: "/Brands Logos/Mercides.png", width: 110, height: 108 },
+};
 
 type SortOption = "price_asc" | "price_desc" | "newest";
 
@@ -81,6 +83,23 @@ function FleetContent() {
   const visibleCars = useMemo(() => {
     return carsList.filter((car) => car.status !== "hidden");
   }, [carsList]);
+
+  // Makes actually in the fleet, most cars first (drives the "Browse by make" strip)
+  const fleetMakes = useMemo(() => {
+    const counts = new Map<string, { name: string; count: number }>();
+    visibleCars.forEach((car) => {
+      const name = (car.make || "").trim();
+      if (!name) return;
+      const key = name.toLowerCase();
+      const entry = counts.get(key);
+      if (entry) entry.count += 1;
+      else counts.set(key, { name, count: 1 });
+    });
+    return Array.from(counts.entries())
+      .map(([key, v]) => ({ key, ...v, logo: MAKE_LOGOS[key] }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .slice(0, 6);
+  }, [visibleCars]);
 
   // Actual price bounds from fleet data
   const { minPriceBound, maxPriceBound } = useMemo(() => {
@@ -1419,38 +1438,44 @@ function FleetContent() {
         <Reveal delay={200}>
           <div className="text-center mb-8">
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#000000]">
-              Browse By Popular Makes
+              Browse by make
             </h3>
             <p className="text-xs sm:text-sm text-[#6C757D] mt-1">
-              Select a brand to instantly filter through our premium vehicle line
+              Every make currently in the fleet
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={260}>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {brandLogos.map((brand) => (
+            {fleetMakes.map((brand) => (
               <button
-                key={brand.name}
+                key={brand.key}
                 type="button"
                 onClick={() => {
-                  setSearchQuery(brand.query);
-                  setDebouncedQuery(brand.query);
+                  setSearchQuery(brand.name);
+                  setDebouncedQuery(brand.name);
                   setCurrentPage(1);
                 }}
                 className="group flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-[#E5E7EB] hover:border-[#5937E0] hover:shadow-md transition-all cursor-pointer h-24"
               >
                 <div className="relative w-16 h-8 flex items-center justify-center">
-                  <Image
-                    src={brand.src}
-                    alt={brand.alt}
-                    fill
-                    unoptimized
-                    className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
-                  />
+                  {brand.logo ? (
+                    <Image
+                      src={brand.logo.src}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+                    />
+                  ) : (
+                    <span className="text-base font-extrabold tracking-tight text-[#181524]/70 group-hover:text-[#5937E0] transition-colors">
+                      {brand.name}
+                    </span>
+                  )}
                 </div>
                 <span className="text-[11px] font-bold text-[#6C757D] group-hover:text-[#5937E0] transition-colors mt-2">
-                  {brand.name}
+                  {brand.logo ? `${brand.name} · ` : ""}{brand.count} {brand.count === 1 ? "car" : "cars"}
                 </span>
               </button>
             ))}

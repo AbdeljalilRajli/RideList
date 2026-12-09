@@ -51,3 +51,12 @@ next-env.d.ts
 # local test scripts
 scripts/test-*.mjs
 scripts/
+
+# Database scripts (kept private)
+supabase-*.sql
+*.sql
+
+# Local design exports and tool settings
+behance-export/
+.claude/
+.next-verify/

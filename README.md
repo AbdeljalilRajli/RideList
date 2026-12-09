@@ -46,3 +46,7 @@ RideList is a car rental website built for Morocco. Customers can explore the fl
 - **Framer Motion**
 - **Headless UI** & **FontAwesome**
 - **Sharp**
+
+## License
+
+This project is proprietary. All rights reserved. The source code is published for viewing only; no permission is granted to copy, modify, distribute or use it, in whole or in part, without written consent.

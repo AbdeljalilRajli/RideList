@@ -113,7 +113,7 @@ export default function Home() {
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             poster="/hero-bg-clean.webp"
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
           >
@@ -174,10 +174,8 @@ export default function Home() {
                       >
                         <option value="all">Car type</option>
                         <option value="sedan">Sedan</option>
-                        <option value="cabriolet">Cabriolet</option>
-                        <option value="pickup">Pickup</option>
+                        <option value="hatchback">Hatchback</option>
                         <option value="suv">SUV</option>
-                        <option value="minivan">Minivan</option>
                       </select>
                       <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#6C757D]">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -315,7 +313,6 @@ export default function Home() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                priority
               />
             </div>
           </Reveal>
@@ -325,7 +322,7 @@ export default function Home() {
             {/* Headline */}
             <Reveal delay={0}>
               <h2 className="font-['Work_Sans',sans-serif] font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.18] text-black tracking-tight mb-8">
-                Get Behind the Wheel in Easy Minutes
+                From request to keys in four steps
               </h2>
             </Reveal>
 
@@ -336,7 +333,7 @@ export default function Home() {
 
             {/* 4 Step Cards (2x2 Grid) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 mb-10">
-              {/* Step 1: Book Online */}
+              {/* Step 1: Send a request */}
               <Reveal delay={100}>
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#EEEDF9] text-[#5937E0] flex items-center justify-center mb-4">
@@ -345,47 +342,50 @@ export default function Home() {
                     </svg>
                   </div>
                   <h3 className="text-lg font-bold text-black mb-2 font-['Work_Sans',sans-serif]">
-                    Book Online
+                    Send a request
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#6C757D] leading-relaxed mb-3">
-                    Select your vehicle, choose your rental dates, and submit your booking request with transparent rates in MAD.
+                  <p className="text-sm text-[#6C757D] leading-relaxed">
+                    Pick a car and your dates. No account or card needed, and you get a reference code straight away.
                   </p>
-                  <Link
-                    href="/fleet"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5937E0] hover:text-[#4423C6] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <span>→</span>
-                  </Link>
                 </div>
               </Reveal>
 
-              {/* Step 2: Pick Up & Drive */}
+              {/* Step 2: Confirmed on WhatsApp */}
               <Reveal delay={180}>
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#EEEDF9] text-[#5937E0] flex items-center justify-center mb-4">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                     </svg>
                   </div>
                   <h3 className="text-lg font-bold text-black mb-2 font-['Work_Sans',sans-serif]">
-                    Pick Up & Drive
+                    Confirmed on WhatsApp
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#6C757D] leading-relaxed mb-3">
-                    Meet the agency at pickup, complete a quick vehicle walkthrough and key handover, then hit the road with confidence.
+                  <p className="text-sm text-[#6C757D] leading-relaxed">
+                    The agency checks availability and confirms the booking with you on WhatsApp, the same day.
                   </p>
-                  <Link
-                    href="/fleet"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5937E0] hover:text-[#4423C6] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <span>→</span>
-                  </Link>
                 </div>
               </Reveal>
 
-              {/* Step 3: Flexible Return */}
+              {/* Step 3: Pick up and drive */}
               <Reveal delay={260}>
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-[#EEEDF9] text-[#5937E0] flex items-center justify-center mb-4">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-bold text-black mb-2 font-['Work_Sans',sans-serif]">
+                    Pick up and drive
+                  </h3>
+                  <p className="text-sm text-[#6C757D] leading-relaxed">
+                    Meet us at the agreed place, check the car together, pay at pick-up and take the keys.
+                  </p>
+                </div>
+              </Reveal>
+
+              {/* Step 4: Return the car */}
+              <Reveal delay={340}>
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#EEEDF9] text-[#5937E0] flex items-center justify-center mb-4">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
@@ -393,42 +393,11 @@ export default function Home() {
                     </svg>
                   </div>
                   <h3 className="text-lg font-bold text-black mb-2 font-['Work_Sans',sans-serif]">
-                    Flexible Return
+                    Return the car
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-[#6C757D] leading-relaxed mb-3">
-                    Return the car at the agreed location with a quick inspection and immediate release of your security deposit.
+                  <p className="text-sm text-[#6C757D] leading-relaxed">
+                    Bring it back to the agreed location. After a quick check, your deposit is released.
                   </p>
-                  <Link
-                    href="/fleet"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5937E0] hover:text-[#4423C6] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <span>→</span>
-                  </Link>
-                </div>
-              </Reveal>
-
-              {/* Step 4: Dedicated Support */}
-              <Reveal delay={340}>
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[#EEEDF9] text-[#5937E0] flex items-center justify-center mb-4">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-lg font-bold text-black mb-2 font-['Work_Sans',sans-serif]">
-                    Dedicated Support
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-[#6C757D] leading-relaxed mb-3">
-                    Enjoy friendly customer service, trip guidance, and support during operating hours (10am – 10pm) throughout your rental.
-                  </p>
-                  <Link
-                    href="/fleet"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5937E0] hover:text-[#4423C6] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <span>→</span>
-                  </Link>
                 </div>
               </Reveal>
             </div>
@@ -500,7 +469,7 @@ export default function Home() {
           <div className="absolute inset-0 [background-image:radial-gradient(88%_100%_at_top_left,rgba(255,255,255,0.22),transparent_65%)] pointer-events-none" />
 
           {/* Soft Modern Glow */}
-          <div className="absolute top-0 right-1/4 w-[460px] max-w-full h-[340px] bg-white/10 blur-[110px] rounded-full pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-[460px] max-w-full h-[340px] [background:radial-gradient(closest-side,rgba(255,255,255,0.12),transparent)] pointer-events-none" />
 
           {/* Noise Overlay */}
           <div
@@ -565,8 +534,7 @@ export default function Home() {
                 src="/ridelist cars images/Tesla Model Y.webp"
                 alt="Tesla Model Y"
                 fill
-                priority
-                unoptimized
+                sizes="820px"
                 className="object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-700 ease-out"
               />
             </div>

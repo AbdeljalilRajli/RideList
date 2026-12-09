@@ -901,6 +901,12 @@ export default function BookingCheckout({
                       <span>Submit Booking Request</span>
                     )}
                   </button>
+                  <p className="text-[11px] leading-relaxed text-[#6C757D] text-center">
+                    By sending this request you agree to our{" "}
+                    <Link href="/terms" target="_blank" className="underline hover:text-[#5937E0]">Rental Terms</Link>{" "}
+                    and confirm you have read our{" "}
+                    <Link href="/privacy" target="_blank" className="underline hover:text-[#5937E0]">Privacy Policy</Link>.
+                  </p>
                 </div>
               </div>
             </div>

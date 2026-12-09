@@ -9,7 +9,7 @@ import Reveal from "@/components/Reveal";
 export function FeaturesCards() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
-      {/* Card 1: Experience Ultimate Car Performance */}
+      {/* Card 1: Pay at pick-up */}
       <Reveal delay={0} className="col-span-1 lg:col-span-2 h-full">
         <WobbleCard
           containerClassName="h-full bg-[#181524] min-h-[440px] lg:min-h-[320px] border border-white/5"
@@ -17,25 +17,24 @@ export function FeaturesCards() {
         >
           <div className="max-w-xs sm:max-w-sm relative z-10">
             <h2 className="text-left font-['Work_Sans',sans-serif] text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-white leading-snug">
-              Experience Ultimate Car Performance
+              Book now, pay at pick-up
             </h2>
             <p className="mt-4 text-left font-['Work_Sans',sans-serif] text-sm sm:text-base leading-relaxed text-white/80">
-              From SUVs to sports cars, explore the finest range of vehicles with
-              top-notch features for maximum speed, comfort, and efficiency.
+              No card needed to book. You pay at the agency when you collect the keys.
             </p>
           </div>
           <Image
             src="/car-deal2.webp"
             width={520}
             height={480}
-            alt="Car Performance"
-            priority
+            alt=""
+            style={{ height: "auto" }}
             className="absolute -right-6 lg:-right-[5%] -bottom-8 lg:-bottom-16 object-contain pointer-events-none"
           />
         </WobbleCard>
       </Reveal>
 
-      {/* Card 2: Safety is Our Top Priority */}
+      {/* Card 2: Insurance included */}
       <Reveal delay={100} className="col-span-1 h-full">
         <WobbleCard
           containerClassName="h-full min-h-[320px] bg-gradient-to-br from-[#FFB300] via-[#FFA000] to-[#FF8F00] border border-white/20"
@@ -43,17 +42,17 @@ export function FeaturesCards() {
         >
           <div className="relative z-10">
             <h2 className="max-w-xs text-left font-['Work_Sans',sans-serif] text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-tight text-white leading-snug drop-shadow-sm">
-              Safety is Our Top Priority
+              Insurance included
             </h2>
             <p className="mt-4 max-w-[26rem] text-left font-['Work_Sans',sans-serif] text-sm sm:text-base leading-relaxed text-white/90 font-medium drop-shadow-sm">
-              Advanced safety features and cutting-edge technology ensure a smooth,
-              secure ride for you and your loved ones.
+              Basic collision and third-party cover comes with every rental, so the
+              daily rate you see is the rate you pay.
             </p>
           </div>
         </WobbleCard>
       </Reveal>
 
-      {/* Card 3: Sign Up for Exclusive Car Deals and Offers */}
+      {/* Card 3: Pick-up points */}
       <Reveal delay={200} className="col-span-1 lg:col-span-3 h-full">
         <WobbleCard
           containerClassName="h-full bg-gradient-to-r from-[#4423C6] via-[#5937E0] to-[#4F2FD4] min-h-[440px] lg:min-h-[340px] border border-white/10 overflow-hidden"
@@ -61,25 +60,25 @@ export function FeaturesCards() {
         >
           <div className="max-w-sm sm:max-w-md relative z-10">
             <h2 className="max-w-sm md:max-w-lg text-left font-['Work_Sans',sans-serif] text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white leading-snug">
-              Sign Up for Exclusive Car Deals and Offers
+              Airport, station or your hotel
             </h2>
             <p className="mt-4 max-w-[28rem] text-left font-['Work_Sans',sans-serif] text-sm sm:text-base leading-relaxed text-white/85">
-              Get access to the best deals on the latest models, from compact cars
-              to luxury sedans.
+              Collect your car at our Casablanca agency, the CMN or RAK airports, the
+              main train stations, or have it delivered to your address.
             </p>
             <Link
               href="/fleet"
               className="inline-flex items-center justify-center bg-[#FFA000] hover:bg-[#FF8F00] hover:-translate-y-0.5 hover:shadow-lg text-white mt-8 rounded-full font-bold text-sm px-8 py-3.5 shadow-md transition-all duration-200 active:scale-95"
             >
-              Sign Up
+              Find a car
             </Link>
           </div>
           <Image
             src="/car-deal1.webp"
             width={680}
             height={500}
-            alt="Car Deals"
-            priority
+            alt=""
+            style={{ height: "auto" }}
             className="absolute right-0 md:-right-[20%] lg:-right-[2%] -bottom-6 lg:-bottom-14 object-contain pointer-events-none max-w-[280px] sm:max-w-none"
           />
         </WobbleCard>

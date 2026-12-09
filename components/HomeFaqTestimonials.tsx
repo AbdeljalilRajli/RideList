@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "@/components/Reveal";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { HOMEPAGE_FAQS } from "@/constants/faq";
 import { TESTIMONIALS } from "@/constants/testimonials";
 
@@ -53,11 +52,47 @@ const CARD_STYLES = [
   },
 ];
 
+/**
+ * Drives the stack's drop-in: "instant" when already on screen at load (or skipped past),
+ * "visible" when it scrolls into view, "hidden" until then.
+ */
+function useStackEntrance<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  const [state, setState] = useState<"hidden" | "visible" | "instant">("hidden");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setState("instant");
+      return;
+    }
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    if (el.getBoundingClientRect().top < vh * 0.92) {
+      setState("instant");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry || !entry.isIntersecting) return;
+        const r = entry.boundingClientRect;
+        setState(r.bottom < 0 || r.top < -vh * 0.15 ? "instant" : "visible");
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -15% 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, state };
+}
+
 export default function HomeFaqTestimonials() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isMobile, setIsMobile] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const { ref: stackRef, state: stackState } = useScrollReveal();
+  const { ref: stackRef, state: stackState } = useStackEntrance<HTMLDivElement>();
 
   useEffect(() => {
     const handleResize = () => {
@@ -287,7 +322,7 @@ export default function HomeFaqTestimonials() {
                           {item.name}
                         </h4>
                         <p className="text-[11px] sm:text-xs text-[#6C757D] font-normal mt-0.5 truncate font-['Work_Sans',sans-serif]">
-                          {item.company} &bull; {item.role}
+                          {item.origin} &bull; {item.trip}
                         </p>
                       </div>
                     </div>

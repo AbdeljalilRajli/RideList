@@ -1,3 +1,4 @@
+import { RevealEngineScript, RevealInitialScan } from "@/components/RevealScript";
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -40,9 +41,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#3730a3" />
+        <meta name="theme-color" content="#5937E0" />
+        <RevealEngineScript />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -50,25 +52,6 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap"
           rel="stylesheet"
         />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-          rel="stylesheet"
-        />
-        <noscript>
-          <style
-            dangerouslySetInnerHTML={{
-              __html: `
-                .reveal-base,
-                .reveal-fade-up,
-                .reveal-fade-scale,
-                .reveal-fade {
-                  opacity: 1 !important;
-                  transform: none !important;
-                }
-              `,
-            }}
-          />
-        </noscript>
       </head>
       <body className="relative bg-[#F8F8FB]">
         <AuthProvider>
@@ -76,6 +59,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </AuthProvider>
+        <RevealInitialScan />
       </body>
     </html>
   );

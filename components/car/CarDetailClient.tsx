@@ -92,10 +92,9 @@ export default function CarDetailClient({
   };
 
   const mainCarImage = getCarImage(car);
+  // Only real photos; a single image shows no thumbnail strip
   const galleryImages =
-    car.images && car.images.length > 0
-      ? car.images
-      : [mainCarImage, mainCarImage, mainCarImage];
+    car.images && car.images.length > 0 ? car.images.slice(0, 3) : [mainCarImage];
 
   return (
     <main className="w-full pt-[104px] bg-[#F8F8FB] text-[#000000] min-h-screen pb-24">
@@ -183,9 +182,10 @@ export default function CarDetailClient({
                   />
                 </div>
 
-                {/* Thumbnail Angles - Anchored to bottom */}
+                {/* Thumbnail Angles - Anchored to bottom (only when there is more than one photo) */}
+                {galleryImages.length > 1 && (
                 <div className="grid grid-cols-3 gap-4 pt-2 shrink-0 mt-auto">
-                  {galleryImages.slice(0, 3).map((img, idx) => (
+                  {galleryImages.map((img, idx) => (
                     <button
                       key={idx}
                       type="button"
@@ -196,13 +196,15 @@ export default function CarDetailClient({
                     >
                       <Image
                         src={img}
-                        alt={`Angle ${idx + 1}`}
+                        alt={`${car.make} ${car.model}, photo ${idx + 1}`}
                         fill
+                        sizes="160px"
                         className="object-contain p-2"
                       />
                     </button>
                   ))}
                 </div>
+                )}
               </div>
             </div>
 

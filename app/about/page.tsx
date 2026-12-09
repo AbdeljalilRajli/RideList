@@ -6,6 +6,7 @@ import Link from "next/link";
 import TireTrackPattern from "@/components/TireTrackPattern";
 import Reveal from "@/components/Reveal";
 import { AGENCY_CONFIG } from "@/constants/agency";
+import { TESTIMONIALS } from "@/constants/testimonials";
 
 interface FAQItem {
   question: string;
@@ -29,9 +30,9 @@ const faqs: FAQItem[] = [
       "You must be at least 21 years of age (young driver options available for ages 21–24), hold a valid driver's license for at least one full year, and provide a valid payment method matching the driver's legal name.",
   },
   {
-    question: "Does RideList allow me to tow with or attach a hitch to the rental vehicle?",
+    question: "Can I pick up in one city and return in another?",
     answer:
-      "To ensure passenger safety and preserve factory warranty guidelines, towing and third-party hitch attachments are not permitted on our rental fleet. Factory-fitted bike racks can be requested in advance on select premium SUVs.",
+      "Yes. Choose a different return place in the booking form. Any location fee is shown in the total before you send the request.",
   },
   {
     question: "How does insurance and deposit work?",
@@ -40,29 +41,6 @@ const faqs: FAQItem[] = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Emanuel Boyle",
-    company: "Kuphal LLC",
-    role: "Corporate Travel Manager",
-    image: "/about/testimonial-emanuel.webp",
-    text: "Booking with RideList was completely seamless from start to finish. The vehicle was pristine, fully detailed, and ready for pickup the second our plane touched down. Truly our go-to service for executive business travel.",
-  },
-  {
-    name: "Sophia Vance",
-    company: "Vance Studio",
-    role: "Creative Director",
-    image: "/about/testimonial-sophia.webp",
-    text: "We booked a premium SUV for a week-long coastal production tour. Customer support was phenomenal when we needed to extend our dates, and the keyless mobile unlock feature saved us hours of counter wait time.",
-  },
-  {
-    name: "Marcus Reynolds",
-    company: "Apex Ventures",
-    role: "Founder & Investor",
-    image: "/about/testimonial-marcus.webp",
-    text: "The transparent pricing with zero surprise surcharges is refreshing in the car rental industry. Premium fleet quality, spotless interior, and effortless return process. I recommend RideList to all my colleagues.",
-  },
-];
 
 export default function AboutPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -95,7 +73,7 @@ export default function AboutPage() {
       </section>
 
       {/* =========================================================================
-          2. VALUE PILLARS: "Where every drive feels extraordinary" (Figma 1:10721)
+          2. VALUE PILLARS (Figma 1:10721)
          ========================================================================= */}
       <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
@@ -103,7 +81,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5">
             <Reveal delay={0}>
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-black leading-[1.18] tracking-tight font-['Work_Sans',sans-serif]">
-                Where every drive feels extraordinary
+                Car rental in Morocco, without the counter queue
               </h2>
             </Reveal>
             <Reveal delay={80}>
@@ -111,7 +89,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={120}>
               <p className="text-[#6C757D] text-base leading-relaxed">
-                RideList was built with a single mission: to transform vehicle rental into an effortless, transparent, and enjoyable driving experience.
+                RideList started with a simple idea: show the real daily price, let people book in two minutes, and confirm everything on WhatsApp. No card online, nothing to pay until pick-up.
               </p>
             </Reveal>
           </div>
@@ -120,17 +98,17 @@ export default function AboutPage() {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
             {/* Feature 1 */}
             <Reveal delay={0} className="flex flex-col gap-2.5">
-              <h3 className="text-xl sm:text-2xl font-semibold text-black capitalize font-['Work_Sans',sans-serif]">
-                Variety Brands
+              <h3 className="text-xl sm:text-2xl font-semibold text-black font-['Work_Sans',sans-serif]">
+                A fleet you can check
               </h3>
               <p className="text-[#6C757D] text-sm sm:text-base leading-relaxed">
-                From luxury executive sedans to spacious SUVs and eco-friendly hybrids, our fleet comprises top-tier models from the world&apos;s leading manufacturers.
+                Sedans, hatchbacks, hybrids and SUVs from Toyota, Honda, Hyundai and more. Every car page lists its real specs, deposit and mileage policy.
               </p>
             </Reveal>
 
             {/* Feature 2 */}
             <Reveal delay={90} className="flex flex-col gap-2.5">
-              <h3 className="text-xl sm:text-2xl font-semibold text-black capitalize font-['Work_Sans',sans-serif]">
+              <h3 className="text-xl sm:text-2xl font-semibold text-black font-['Work_Sans',sans-serif]">
                 Dedicated Support
               </h3>
               <p className="text-[#6C757D] text-sm sm:text-base leading-relaxed">
@@ -140,21 +118,21 @@ export default function AboutPage() {
 
             {/* Feature 3 */}
             <Reveal delay={180} className="flex flex-col gap-2.5">
-              <h3 className="text-xl sm:text-2xl font-semibold text-black capitalize font-['Work_Sans',sans-serif]">
-                Maximum Freedom
+              <h3 className="text-xl sm:text-2xl font-semibold text-black font-['Work_Sans',sans-serif]">
+                Flexible dates
               </h3>
               <p className="text-[#6C757D] text-sm sm:text-base leading-relaxed">
-                Enjoy flexible rental durations and generous mileage allowances. Contact us to cancel or change a booking.
+                Rent for a weekend or a month. Need to change your dates or cancel? Message us and it is handled the same day.
               </p>
             </Reveal>
 
             {/* Feature 4 */}
             <Reveal delay={270} className="flex flex-col gap-2.5">
-              <h3 className="text-xl sm:text-2xl font-semibold text-black capitalize font-['Work_Sans',sans-serif]">
-                Flexibility On The Go
+              <h3 className="text-xl sm:text-2xl font-semibold text-black font-['Work_Sans',sans-serif]">
+                Pick up where it suits you
               </h3>
               <p className="text-[#6C757D] text-sm sm:text-base leading-relaxed">
-                Book online in minutes, meet the agency at pickup for key handover, and return the car at the agreed location with total peace of mind.
+                Our Casablanca agency, the CMN and RAK airports, the main train stations, or delivery to your hotel. Returning in another city works too.
               </p>
             </Reveal>
           </div>
@@ -171,9 +149,7 @@ export default function AboutPage() {
               src="/about/video-bg.jpg"
               alt="Automotive dealership consultant handing over rental car keys with thumbs up"
               fill
-              priority
-              unoptimized
-              quality={100}
+              sizes="(max-width: 1440px) 100vw, 1312px"
               className="object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-700 ease-out"
             />
             {/* Subtle gradient overlay */}
@@ -228,12 +204,12 @@ export default function AboutPage() {
           <div className="lg:col-span-7 flex flex-col items-start">
             <Reveal delay={0}>
               <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-black leading-[1.18] tracking-tight mb-6 font-['Work_Sans',sans-serif]">
-                Unlock unforgettable memories on the road
+                Checked, cleaned and ready before every rental
               </h2>
             </Reveal>
             <Reveal delay={80}>
               <p className="text-[#6C757D] text-base sm:text-lg leading-relaxed mb-10 max-w-[620px]">
-                We believe renting a vehicle should be as thrilling and dependable as the journey ahead. Every car in our fleet is hand-curated, rigorously inspected, and primed to elevate your travels into pure joy.
+                Before each handover the car is inspected, cleaned and walked through with you, so you know its condition before you drive off. The deposit is released when it comes back the same way.
               </p>
             </Reveal>
 
@@ -296,102 +272,11 @@ export default function AboutPage() {
                 src="/about/customer-driving-experience.jpg"
                 alt="Smiling driver resting hands on steering wheel enjoying a seamless RideList rental journey"
                 fill
-                unoptimized
-                quality={100}
+                sizes="(max-width: 1024px) 100vw, 480px"
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
               />
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          6. APP DOWNLOAD BANNER (Figma Frame 1:10782)
-         ========================================================================= */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-28 sm:pt-36 lg:pt-44 pb-12 sm:pb-16">
-        <div className="relative rounded-[28px] sm:rounded-[36px] bg-[#5937E0] text-white shadow-2xl px-6 sm:px-10 lg:px-16 py-7 sm:py-8 lg:py-9">
-          {/* Clipped background layer for tire track texture & subtle noise */}
-          <div className="absolute inset-0 rounded-[28px] sm:rounded-[36px] overflow-hidden pointer-events-none">
-            <TireTrackPattern className="opacity-15" variant="banner" />
-            <div
-              className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
-              style={{
-                backgroundImage: "url(/noise.webp)",
-                backgroundSize: "30%",
-              }}
-            />
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left: Single iPhone Mockup sticking out well above the purple box */}
-            <Reveal
-              variant="fade-scale"
-              delay={100}
-              className="lg:col-span-5 flex justify-center lg:justify-start lg:pl-6 xl:pl-8"
-            >
-              <div className="relative -mt-36 sm:-mt-48 lg:-mt-56 xl:-mt-64 mb-1 sm:mb-2 w-[230px] sm:w-[260px] lg:w-[285px] xl:w-[305px] aspect-[506/1024] drop-shadow-[0_25px_40px_rgba(0,0,0,0.5)] group">
-                <Image
-                  src="/about/app-mockup-single.png"
-                  alt="RideList mobile app iPhone interface"
-                  fill
-                  priority
-                  unoptimized
-                  quality={100}
-                  className="object-contain group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-              </div>
-            </Reveal>
-
-            {/* Right: Copy & App Badges */}
-            <div className="lg:col-span-7 flex flex-col items-start lg:pl-4">
-              <Reveal delay={0}>
-                <span className="text-xs sm:text-sm font-semibold tracking-widest text-white/80 uppercase mb-3 block">
-                  DOWNLOAD OUR APP
-                </span>
-              </Reveal>
-              <Reveal delay={70}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight mb-4 font-['Work_Sans',sans-serif] leading-tight">
-                  Download our app
-                </h2>
-              </Reveal>
-              <Reveal delay={140}>
-                <p className="text-white/85 text-sm sm:text-base leading-relaxed max-w-[540px] mb-6 sm:mb-8 font-normal">
-                  Unlock cars directly with your phone, manage reservations in seconds, access keyless digital doors, and receive 24/7 roadside assistance at your fingertips.
-                </p>
-              </Reveal>
-
-              <Reveal delay={200}>
-                <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-                  <a
-                    href="#"
-                    className="hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shrink-0 shadow-md"
-                  >
-                    <Image
-                      src="/app-store.svg"
-                      alt="Download on the App Store"
-                      width={172}
-                      height={50}
-                      unoptimized
-                      className="h-[46px] sm:h-[50px] w-auto object-contain"
-                    />
-                  </a>
-                  <a
-                    href="#"
-                    className="hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shrink-0 shadow-md"
-                  >
-                    <Image
-                      src="/google-play.svg"
-                      alt="Get it on Google Play"
-                      width={172}
-                      height={50}
-                      unoptimized
-                      className="h-[46px] sm:h-[50px] w-auto object-contain"
-                    />
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -407,7 +292,7 @@ export default function AboutPage() {
 
         {/* 3 Staggered Testimonial Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          {testimonials.map((item, idx) => (
+          {TESTIMONIALS.map((item, idx) => (
             <Reveal key={idx} delay={idx * 100} className="h-full">
               <div className="h-full bg-white rounded-[24px] border border-[#E5E7EB] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
                 {/* Card Top: Quote & Text */}
@@ -425,10 +310,9 @@ export default function AboutPage() {
                   <div className="w-20 h-20 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white">
                     <Image
                       src={item.image}
-                      alt={`Customer review by ${item.name}`}
+                      alt=""
                       width={80}
                       height={80}
-                      unoptimized
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                     />
                   </div>
@@ -438,7 +322,7 @@ export default function AboutPage() {
                 <div className="bg-[#5937E0] text-white pt-12 pb-6 px-6 text-center rounded-b-[24px]">
                   <h4 className="text-lg font-bold font-['Work_Sans',sans-serif]">{item.name}</h4>
                   <p className="text-white/80 text-xs sm:text-sm mt-0.5 font-normal">
-                    {item.company} • {item.role}
+                    {item.origin} · {item.trip}
                   </p>
                 </div>
               </div>
@@ -510,7 +394,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 [background-image:radial-gradient(88%_100%_at_top_left,rgba(255,255,255,0.22),transparent_65%)] pointer-events-none" />
 
           {/* Soft Modern Glow */}
-          <div className="absolute top-0 right-1/4 w-[460px] max-w-full h-[340px] bg-white/10 blur-[110px] rounded-full pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-[460px] max-w-full h-[340px] [background:radial-gradient(closest-side,rgba(255,255,255,0.12),transparent)] pointer-events-none" />
 
           {/* Noise Overlay */}
           <div
@@ -548,7 +432,7 @@ export default function AboutPage() {
 
             <Reveal delay={140}>
               <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-[560px] mb-8 font-normal">
-                Our reservation specialists are available daily (10am – 10pm) to help you secure the ideal vehicle for your upcoming trip at transparent rates in MAD.
+                Call or message us on WhatsApp, daily from 10am to 10pm. We will help you pick the right car for your dates and budget.
               </p>
             </Reveal>
 
@@ -568,7 +452,7 @@ export default function AboutPage() {
                   src="/ridelist cars images/Tesla Model Y.webp"
                   alt="Tesla Model Y"
                   fill
-                  unoptimized
+                  sizes="420px"
                   className="object-contain"
                 />
               </div>
@@ -586,8 +470,7 @@ export default function AboutPage() {
                 src="/ridelist cars images/Tesla Model Y.webp"
                 alt="Tesla Model Y"
                 fill
-                priority
-                unoptimized
+                sizes="820px"
                 className="object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-700 ease-out"
               />
             </div>

@@ -295,38 +295,40 @@ nav {
 
 
 /* =========================================================================
-   SCROLL ENTRANCE REVEAL CLASSES (Hardware Accelerated: transform + opacity)
-   One shared motion: translateY 24px to 0, opacity 0 to 1, duration 0.6s,
-   easing cubic-bezier(0.22, 1, 0.36, 1)
+   SCROLL ENTRANCE REVEAL (transform + opacity only)
+   - Content is only hidden once the reveal script has run (html.rv-on), so it
+     never stays invisible if JavaScript is slow or disabled.
+   - The script (components/RevealScript.tsx) sets data-rv on each element:
+       "now" = already on screen at load or skipped past: final state, no motion
+       "in"  = entered the viewport while scrolling: plays the entrance once
+   - No permanent will-change: the browser only promotes layers while animating.
    ========================================================================= */
-.reveal-base,
-.reveal-fade-up,
-.reveal-fade-scale,
-.reveal-fade {
+.rv-on .reveal-base:not([data-rv]) {
   opacity: 0;
-  transform: translateY(var(--reveal-distance));
-  will-change: opacity, transform;
+  transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+.rv-on .reveal-base.reveal-fade-scale:not([data-rv]) {
+  transform: scale(0.97);
+}
+
+.rv-on .reveal-base.reveal-fade:not([data-rv]) {
+  transform: none;
+}
+
+.reveal-base[data-rv="in"] {
+  opacity: 1;
+  transform: none;
   transition-property: opacity, transform;
   transition-duration: var(--reveal-duration);
   transition-timing-function: var(--reveal-ease);
+  transition-delay: var(--rv-delay, 0ms);
 }
 
-.reveal-base.reveal-visible,
-.reveal-fade-up.reveal-visible,
-.reveal-fade-scale.reveal-visible,
-.reveal-fade.reveal-visible {
+.reveal-base[data-rv="now"] {
   opacity: 1;
-  transform: translateY(0);
-}
-
-/* Instant final state (no animation) for items visible at load/mount, restored scroll, or skipped past */
-.reveal-base.reveal-instant,
-.reveal-fade-up.reveal-instant,
-.reveal-fade-scale.reveal-instant,
-.reveal-fade.reveal-instant {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
+  transform: none;
+  transition: none;
 }
 
 /* =========================================================================
@@ -349,7 +351,6 @@ nav {
 .hero-entrance-item {
   opacity: 0;
   animation: heroEntranceFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: opacity, transform;
 }
 
 .hero-delay-headline {
@@ -412,10 +413,8 @@ article.group:hover {
     scroll-behavior: auto !important;
   }
 
+  .rv-on .reveal-base:not([data-rv]),
   .reveal-base,
-  .reveal-fade-up,
-  .reveal-fade-scale,
-  .reveal-fade,
   .hero-entrance-item {
     opacity: 1 !important;
     transform: none !important;

@@ -301,6 +301,11 @@ const Footer = () => {
         <Reveal delay={0}>
           <div className="pt-8 text-center font-['Work_Sans',sans-serif] text-[14px] leading-[26px] text-[#6C757D]">
             <p>© Copyright RideList {new Date().getFullYear()}. All rights reserved.</p>
+            <p className="mt-1">
+              <Link href="/privacy" className="hover:text-[#5937E0] transition-colors">Privacy Policy</Link>
+              <span className="mx-2" aria-hidden="true">·</span>
+              <Link href="/terms" className="hover:text-[#5937E0] transition-colors">Rental Terms</Link>
+            </p>
           </div>
         </Reveal>
       </div>

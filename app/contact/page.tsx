@@ -3,21 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Reveal from "@/components/Reveal";
-
-const brandLogos = [
-  { name: "Toyota", src: "/Brands Logos/Toyota.png", alt: "Toyota logo", width: 164, height: 108, query: "Toyota" },
-  { name: "Ford", src: "/Brands Logos/Ford.png", alt: "Ford logo", width: 230, height: 88, query: "Ford" },
-  { name: "Mercedes-Benz", src: "/Brands Logos/Mercides.png", alt: "Mercedes-Benz logo", width: 110, height: 108, query: "Mercedes" },
-  { name: "Jeep", src: "/Brands Logos/Jeep.png", alt: "Jeep logo", width: 218, height: 88, query: "Jeep" },
-  { name: "BMW", src: "/Brands Logos/BMW.png", alt: "BMW logo", width: 110, height: 108, query: "BMW" },
-  { name: "Audi", src: "/Brands Logos/Audi.png", alt: "Audi logo", width: 248, height: 84, query: "Audi" },
-];
+import { AGENCY_CONFIG } from "@/constants/agency";
 
 export default function ContactPage() {
-  const router = useRouter();
-
   // Contact Form State
   const [formData, setFormData] = useState({
     name: "",
@@ -233,36 +222,64 @@ export default function ContactPage() {
       </section>
 
       {/* =========================================================================
-          3. SUPPORTED AUTOMOBILE BRANDS STRIP (Exact Figma Component)
+          3. DIRECT CONTACT CHANNELS
          ========================================================================= */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-16 pb-20 sm:pb-28">
-        <Reveal delay={0}>
-          <div className="bg-white rounded-[24px] py-10 px-6 sm:px-12 border border-[#E5E7EB] shadow-sm text-center">
-            <p className="text-xs font-bold text-[#6C757D] uppercase tracking-widest mb-8">
-              Supported Automobile Brands
-            </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-8 sm:gap-10 lg:gap-14 px-2 sm:px-6">
-              {brandLogos.map((brand) => (
-                <button
-                  key={brand.name}
-                  type="button"
-                  onClick={() => router.push(`/fleet?query=${encodeURIComponent(brand.query)}`)}
-                  title={`Filter by ${brand.name}`}
-                  className="h-10 sm:h-12 flex items-center justify-center group transition-transform hover:-translate-y-0.5 focus:outline-none cursor-pointer"
-                >
-                  <Image
-                    src={brand.src}
-                    alt={brand.alt}
-                    width={brand.width}
-                    height={brand.height}
-                    unoptimized
-                    className="max-h-7 sm:max-h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {[
+            {
+              label: "WhatsApp",
+              value: AGENCY_CONFIG.phoneDisplay,
+              note: "Fastest reply, daily 10am – 10pm",
+              href: AGENCY_CONFIG.whatsappUrl,
+              external: true,
+              icon: "M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
+            },
+            {
+              label: "Phone",
+              value: AGENCY_CONFIG.phoneDisplay,
+              note: "Daily 10am – 10pm",
+              href: AGENCY_CONFIG.phoneTel,
+              external: false,
+              icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z",
+            },
+            {
+              label: "Email",
+              value: AGENCY_CONFIG.email,
+              note: "We answer within one working day",
+              href: AGENCY_CONFIG.emailMailto,
+              external: false,
+              icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
+            },
+            {
+              label: "Agency",
+              value: AGENCY_CONFIG.address,
+              note: "Open in Google Maps",
+              href: AGENCY_CONFIG.addressMapsUrl,
+              external: true,
+              icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
+            },
+          ].map((item, idx) => (
+            <Reveal key={item.label} delay={idx * 80} className="h-full">
+              <a
+                href={item.href}
+                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="h-full flex flex-col gap-4 rounded-[20px] border border-[#E5E7EB] bg-white p-6 transition-colors duration-200 hover:border-[#5937E0]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5937E0] focus-visible:ring-offset-2"
+              >
+                <span className="w-11 h-11 rounded-xl bg-[#EEEDF9] text-[#5937E0] flex items-center justify-center">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
+                  </svg>
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-[#6C757D]">{item.label}</span>
+                  <span className="block mt-1 text-base font-semibold text-black break-words">{item.value}</span>
+                  <span className="block mt-1 text-sm text-[#6C757D]">{item.note}</span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </section>
     </main>
   );
