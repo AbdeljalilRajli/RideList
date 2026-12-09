@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { AGENCY_CONFIG, getRobotsMetadata } from "@/constants/agency";
+import { AGENCY_CONFIG, BASE_OPEN_GRAPH, getRobotsMetadata } from "@/constants/agency";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How RideList collects, uses and protects the personal data you share when you request a rental car.",
   robots: getRobotsMetadata(),
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    ...BASE_OPEN_GRAPH,
+    title: "Privacy Policy | Ridelist",
+    description: "How RideList collects, uses and protects the personal data you share when you request a rental car.",
+    url: "/privacy",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Ridelist logo with its road line on a dark purple background" }],
+  },
 };
 
 export default function PrivacyPage() {

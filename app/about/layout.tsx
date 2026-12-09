@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getRobotsMetadata } from "@/constants/agency";
+import { BASE_OPEN_GRAPH, getRobotsMetadata } from "@/constants/agency";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     canonical: "/about",
   },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: "About Us | Ridelist",
     description:
       "Learn about Ridelist, Morocco's modern car rental platform committed to transparent MAD pricing, verified vehicle quality, and convenient delivery.",

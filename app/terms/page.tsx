@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
-import { AGENCY_CONFIG, getRobotsMetadata } from "@/constants/agency";
+import { AGENCY_CONFIG, BASE_OPEN_GRAPH, getRobotsMetadata } from "@/constants/agency";
 
 export const metadata: Metadata = {
   title: "Rental Terms",
   description: "The terms that apply when you send a rental request on RideList: confirmation, payment at pick-up, deposit, cancellation and use of the vehicle.",
   robots: getRobotsMetadata(),
   alternates: { canonical: "/terms" },
+  openGraph: {
+    ...BASE_OPEN_GRAPH,
+    title: "Rental Terms | Ridelist",
+    description: "The terms that apply when you send a rental request on RideList: confirmation, payment at pick-up, deposit, cancellation and use of the vehicle.",
+    url: "/terms",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Ridelist logo with its road line on a dark purple background" }],
+  },
 };
 
 export default function TermsPage() {

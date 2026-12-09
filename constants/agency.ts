@@ -17,6 +17,13 @@ import type { Metadata } from "next";
  * - Public pages become indexable.
  * - Restricted pages (admin, login, signup, dashboard, profile) always stay noindex.
  */
+/** Shared Open Graph fields. Next.js replaces a parent openGraph object rather than merging it, so every page spreads these in. */
+export const BASE_OPEN_GRAPH = {
+  type: "website",
+  siteName: "Ridelist",
+  locale: "en_US",
+} as const;
+
 export const ALLOW_INDEXING = false;
 
 export function getRobotsMetadata(isAlwaysNoIndex = false): Metadata["robots"] {

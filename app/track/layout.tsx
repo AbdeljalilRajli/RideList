@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getRobotsMetadata } from "@/constants/agency";
+import { BASE_OPEN_GRAPH, getRobotsMetadata } from "@/constants/agency";
 
 export const metadata: Metadata = {
   title: "Track Booking",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     canonical: "/track",
   },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: "Track Booking | Ridelist",
     description:
       "Track the live status of your Ridelist car reservation in real-time using your booking reference code and contact details.",

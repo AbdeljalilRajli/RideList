@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCarForMetadata } from "@/lib/getCarForMetadata";
-import { AGENCY_CONFIG, getRobotsMetadata } from "@/constants/agency";
+import { AGENCY_CONFIG, BASE_OPEN_GRAPH, getRobotsMetadata } from "@/constants/agency";
 import { normalizeFuel, normalizeTransmission } from "@/lib/carTaxonomy";
 
 export const revalidate = 3600; // Sensible cache: 1 hour
@@ -25,8 +25,7 @@ export async function generateMetadata({
         canonical: `/car/${id}`,
       },
       openGraph: {
-        type: "website",
-        siteName: "Ridelist",
+        ...BASE_OPEN_GRAPH,
         url: `${AGENCY_CONFIG.siteUrl}/car/${id}`,
         title: "Ridelist | Premium Car Rental in Morocco",
         description:
@@ -60,8 +59,7 @@ export async function generateMetadata({
       canonical: `/car/${id}`,
     },
     openGraph: {
-      type: "website",
-      siteName: "Ridelist",
+      ...BASE_OPEN_GRAPH,
       url: `${AGENCY_CONFIG.siteUrl}/car/${id}`,
       title,
       description,

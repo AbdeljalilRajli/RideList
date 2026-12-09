@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getRobotsMetadata } from "@/constants/agency";
+import { BASE_OPEN_GRAPH, getRobotsMetadata } from "@/constants/agency";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     canonical: "/contact",
   },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: "Contact Us | Ridelist",
     description:
       "Get in touch with Ridelist in Marrakech. Contact our support team via WhatsApp, phone, or email for reservations, airport pickup, and inquiries.",
