@@ -11,7 +11,19 @@ import { supabase } from "@/lib/supabase";
 import BookingForm from "@/components/BookingForm";
 import CarCard from "@/components/CarCard";
 
-export default function CarDetailClient({ car }: { car: CarProps }) {
+export default function CarDetailClient({
+  car,
+  initialPickupDate,
+  initialReturnDate,
+}: {
+  car: CarProps;
+  initialPickupDate?: string;
+  initialReturnDate?: string;
+}) {
+  // Ignore carried dates whose pick-up is already in the past
+  const tripDatesValid = !!initialPickupDate && !!initialReturnDate && initialPickupDate >= getCasablancaToday();
+  const tripPickup = tripDatesValid ? initialPickupDate : undefined;
+  const tripReturn = tripDatesValid ? initialReturnDate : undefined;
   const [copiedShare, setCopiedShare] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [activeThumb, setActiveThumb] = useState(0);
@@ -346,7 +358,7 @@ export default function CarDetailClient({ car }: { car: CarProps }) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {relatedCars.map((related, idx) => (
-              <CarCard key={related.id || `${related.make}-${related.model}-${idx}`} car={related} index={idx} />
+              <CarCard key={related.id || `${related.make}-${related.model}-${idx}`} car={related} index={idx} pickupDate={tripPickup} returnDate={tripReturn} />
             ))}
           </div>
         </div>
@@ -358,6 +370,8 @@ export default function CarDetailClient({ car }: { car: CarProps }) {
           car={car}
           isOpen={isBookingModalOpen}
           onClose={() => setIsBookingModalOpen(false)}
+          initialPickupDate={tripPickup}
+          initialReturnDate={tripReturn}
         />
       )}
     </main>

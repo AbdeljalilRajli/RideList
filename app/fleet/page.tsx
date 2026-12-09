@@ -1136,6 +1136,8 @@ function FleetContent() {
                       : undefined
                   }
                   rentedUntilDate={car.id ? rentedTodayMap[car.id] : undefined}
+                  pickupDate={pickupDate && returnDate && returnDate > pickupDate ? pickupDate : undefined}
+                  returnDate={pickupDate && returnDate && returnDate > pickupDate ? returnDate : undefined}
                 />
               ))}
             </div>

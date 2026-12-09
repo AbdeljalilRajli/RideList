@@ -16,9 +16,12 @@ interface CarCardProps {
   index?: number;
   isAvailableForDates?: boolean;
   rentedUntilDate?: string | null;
+  /** Trip dates chosen earlier (e.g. hero search), carried to the car page so the booking form is prefilled */
+  pickupDate?: string;
+  returnDate?: string;
 }
 
-const CarCard = ({ car, index = 0, isAvailableForDates, rentedUntilDate }: CarCardProps) => {
+const CarCard = ({ car, index = 0, isAvailableForDates, rentedUntilDate, pickupDate, returnDate }: CarCardProps) => {
   const {
     id,
     year,
@@ -36,6 +39,11 @@ const CarCard = ({ car, index = 0, isAvailableForDates, rentedUntilDate }: CarCa
   } = car;
 
   const carSlug = getCarSlug(car);
+  const tripQuery =
+    pickupDate && returnDate
+      ? `?pickup_date=${encodeURIComponent(pickupDate)}&return_date=${encodeURIComponent(returnDate)}`
+      : "";
+  const carHref = `/car/${carSlug}${tripQuery}`;
   const carImage = getCarImage(car);
   const isMaintenance = status === "maintenance";
   const isUnavailableForDates = isAvailableForDates === false;
@@ -69,7 +77,7 @@ const CarCard = ({ car, index = 0, isAvailableForDates, rentedUntilDate }: CarCa
 
       {/* Top: Car Image Link */}
       <Link
-        href={`/car/${carSlug}`}
+        href={carHref}
         tabIndex={-1}
         aria-hidden="true"
         className="w-full h-44 sm:h-48 flex items-center justify-center relative my-2 overflow-hidden cursor-pointer block focus:outline-none"
@@ -94,7 +102,7 @@ const CarCard = ({ car, index = 0, isAvailableForDates, rentedUntilDate }: CarCa
           <div className="min-w-0 pr-2">
             <h3 className="text-lg font-bold text-black transition-colors truncate">
               <Link
-                href={`/car/${carSlug}`}
+                href={carHref}
                 className="hover:text-[#5937E0] [@media(hover:hover)]:group-hover:text-[#5937E0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5937E0] focus-visible:ring-offset-2 rounded-sm cursor-pointer"
               >
                 {make} {model}
@@ -204,7 +212,7 @@ const CarCard = ({ car, index = 0, isAvailableForDates, rentedUntilDate }: CarCa
         </button>
       ) : (
         <Link
-          href={`/car/${carSlug}`}
+          href={carHref}
           className="w-full h-11 rounded-[50px] bg-[#5937E0] hover:bg-[#4A2CC7] hover:-translate-y-0.5 hover:shadow-md text-white text-sm font-bold flex items-center justify-center transition-all duration-200 ease-out active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5937E0] focus-visible:ring-offset-2"
         >
           View Details

@@ -7,7 +7,7 @@ export default async function CarDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ preview_equipment?: string }>;
+  searchParams?: Promise<{ preview_equipment?: string; pickup_date?: string; return_date?: string }>;
 }) {
   const { id } = await params;
   const sp = searchParams ? await searchParams : undefined;
@@ -40,5 +40,19 @@ export default async function CarDetailPage({
     ];
   }
 
-  return <CarDetailClient car={car} />;
+  // Trip dates carried from the hero search / fleet filters (YYYY-MM-DD).
+  // Only forwarded when both are well-formed and the return is after the pick-up.
+  const isIsoDate = (v?: string) => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const tripDates =
+    isIsoDate(sp?.pickup_date) && isIsoDate(sp?.return_date) && sp!.return_date! > sp!.pickup_date!
+      ? { pickup: sp!.pickup_date!, return: sp!.return_date! }
+      : undefined;
+
+  return (
+    <CarDetailClient
+      car={car}
+      initialPickupDate={tripDates?.pickup}
+      initialReturnDate={tripDates?.return}
+    />
+  );
 }
